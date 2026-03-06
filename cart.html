@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panier - Natura Luxe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<h1 class="logo">NATURA</h1>
+<nav>
+<a href="index.html">Accueil</a>
+<a href="cart.html">Panier 🛒</a>
+</nav>
+</header>
+
+<section class="cart">
+<h2>Votre Panier</h2>
+
+<div id="cart-items"></div>
+
+<h3 id="total"></h3>
+
+<a id="checkout" class="btn" href="buy.html">Passer au paiement</a>
+<button id="clear" class="btn" style="background:red;color:white;margin-top:20px;">Vider le panier</button>
+</section>
+
+<script src="script.js"></script>
+<script>
+// Récupération du panier depuis localStorage
+let cart = JSON.parse(localStorage.getItem("cart")) || []
+
+const container = document.getElementById("cart-items")
+const totalEl = document.getElementById("total")
+
+function displayCart(){
+    container.innerHTML = ""
+    let total = 0
+
+    cart.forEach((p,i)=>{
+        total += p.prix
+        container.innerHTML += `
+        <div class="cart-item">
+            <img src="${p.img}" width="80" style="border-radius:8px;">
+            <div>
+                <h4>${p.nom}</h4>
+                <p>${p.prix} €</p>
+            </div>
+            <button onclick="removeItem(${i})" style="background:red;color:white;padding:5px 10px;border:none;cursor:pointer;">Supprimer</button>
+        </div>
+        `
+    })
+
+    totalEl.innerText = "Total : " + total + " €"
+
+    // Si le panier est vide
+    if(cart.length === 0){
+        container.innerHTML = "<p>Votre panier est vide.</p>"
+        totalEl.innerText = ""
+        document.getElementById("checkout").style.display = "none"
+    } else {
+        document.getElementById("checkout").style.display = "inline-block"
+    }
+}
+
+// Supprimer un produit
+function removeItem(index){
+    cart.splice(index,1)
+    localStorage.setItem("cart", JSON.stringify(cart))
+    displayCart()
+}
+
+// Vider le panier
+document.getElementById("clear").onclick = ()=>{
+    cart = []
+    localStorage.setItem("cart", JSON.stringify(cart))
+    displayCart()
+}
+
+// Affichage initial
+displayCart()
+</script>
+
+</body>
+</html>

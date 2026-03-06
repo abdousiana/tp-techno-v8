@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achat - Natura Luxe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="buy">
+<h1>Paiement sécurisé</h1>
+
+<form id="buyForm">
+<input placeholder="Nom" required>
+<input placeholder="Adresse" required>
+<input placeholder="Email" type="email" required>
+<input placeholder="Numéro de carte" required>
+<button class="btn">Valider la commande</button>
+</form>
+</section>
+
+<script src="script.js"></script>
+<script>
+document.getElementById("buyForm").addEventListener("submit", function(e){
+    e.preventDefault()
+    alert("Commande validée !")
+    localStorage.removeItem("cart")
+    window.location.href = "success.html"
+})
+</script>
+
+</body>
+</html>

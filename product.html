@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="product">
+<img id="img">
+<div>
+<h1 id="title"></h1>
+<p id="desc"></p>
+<h2 id="price"></h2>
+<button id="add" class="btn">Ajouter au panier</button>
+<a id="buy" class="btn">Acheter maintenant</a>
+</div>
+</section>
+
+<script src="script.js"></script>
+<script>
+const url = new URLSearchParams(window.location.search)
+const id = url.get("id")
+document.getElementById("img").src = produits[id].img
+document.getElementById("title").innerText = produits[id].nom
+document.getElementById("desc").innerText = produits[id].desc
+document.getElementById("price").innerText = produits[id].prix+" €"
+document.getElementById("add").onclick = ()=>addToCart(id)
+document.getElementById("buy").href = "buy.html?id="+id
+</script>
+
+</body>
+</html>
